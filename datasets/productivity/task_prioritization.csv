@@ -1,0 +1,21 @@
+task_id,task,urgency,impact,effort_hours,deadline_days,priority_label
+T01,Menyusun laporan akhir,9,9,6,2,Tinggi
+T02,Membaca materi kuliah,5,6,2,5,Sedang
+T03,Membalas email organisasi,6,3,1,1,Sedang
+T04,Mengerjakan proyek kelompok,8,8,10,3,Tinggi
+T05,Merapikan catatan,3,4,1,10,Rendah
+T06,Belajar untuk ujian,8,9,8,4,Tinggi
+T07,Mengisi formulir beasiswa,7,7,2,2,Tinggi
+T08,Menyiapkan presentasi,6,7,4,3,Sedang
+T09,Menonton video tutorial,4,5,2,7,Sedang
+T10,Memperbarui CV,5,6,2,6,Sedang
+T11,Mengunjungi perpustakaan,2,3,2,12,Rendah
+T12,Menyelesaikan tugas kecil,6,5,1,1,Sedang
+T13,Rapat koordinasi,7,6,2,2,Tinggi
+T14,Mengatur folder drive,2,2,1,15,Rendah
+T15,Latihan soal,7,8,3,4,Tinggi
+T16,Menulis draf esai,6,8,5,5,Sedang
+T17,Menelepon rekan,4,3,1,3,Rendah
+T18,Mereview kode teman,6,6,2,3,Sedang
+T19,Membuat jadwal mingguan,4,5,1,4,Sedang
+T20,Istirahat singkat,2,4,1,1,Rendah

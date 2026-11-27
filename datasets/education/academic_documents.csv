@@ -1,0 +1,13 @@
+doc_id,title,abstract,category
+D01,Penerapan K-Means untuk Segmentasi Mahasiswa,Penelitian ini mengelompokkan mahasiswa berdasarkan aktivitas belajar menggunakan algoritma K-Means. Hasil evaluasi silhouette menunjukkan tiga kelompok yang cukup terpisah.,Jurnal
+D02,Rancangan Sistem Rekomendasi Mata Kuliah,Proposal ini merancang sistem rekomendasi mata kuliah berbasis riwayat nilai mahasiswa. Tahapan penelitian mencakup studi literatur perancangan dan evaluasi prototipe.,Proposal
+D03,Modul Pengantar Jaringan Saraf Tiruan,Modul ini membahas neuron bobot fungsi aktivasi dan forward propagation. Contoh perhitungan disertakan agar mahasiswa memahami proses pelatihan.,Materi Kuliah
+D04,Analisis Sentimen Umpan Balik Mahasiswa,Studi ini membandingkan naive Bayes dan support vector machine untuk mengklasifikasikan sentimen umpan balik. Hasil menunjukkan naive Bayes cukup akurat pada data kecil.,Jurnal
+D05,Sistem Informasi Akademik Berbasis Web,Skripsi ini membangun sistem informasi akademik untuk pengelolaan nilai dan jadwal. Pengujian dilakukan dengan metode black box dan evaluasi pengguna.,Skripsi
+D06,Bahan Ajar Logika Fuzzy,Bahan ajar ini menjelaskan himpunan fuzzy fungsi keanggotaan inferensi Mamdani dan defuzzifikasi. Latihan diberikan pada kasus penentuan prioritas tugas.,Materi Kuliah
+D07,Prediksi Kelulusan Mahasiswa dengan Decision Tree,Penelitian ini menggunakan pohon keputusan untuk memprediksi kelulusan berdasarkan kehadiran dan nilai. Aturan hasil pohon dianalisis untuk menemukan faktor dominan.,Jurnal
+D08,Proposal Aplikasi Pembelajaran Adaptif,Usulan penelitian ini bertujuan membangun aplikasi pembelajaran adaptif berbasis Q-Learning. Lingkup pekerjaan meliputi desain lingkungan belajar dan evaluasi kebijakan agen.,Proposal
+D09,Panduan Praktikum Pengolahan Teks,Panduan ini membahas case folding tokenisasi stopword removal dan stemming menggunakan Python. Mahasiswa diminta menguji tahapan pada kalimat sederhana.,Materi Kuliah
+D10,Skripsi Klasifikasi Dokumen Akademik,Penelitian ini mengklasifikasikan dokumen akademik menggunakan TF-IDF dan naive Bayes. Dataset terdiri atas judul dan abstrak dari empat kategori dokumen.,Skripsi
+D11,Evaluasi Kebijakan Belajar dengan Reinforcement Learning,Artikel ini mengkaji penggunaan agen Q-Learning untuk memilih strategi latihan. Reward dirancang dari peningkatan skor dan waktu belajar.,Jurnal
+D12,Rancangan Aplikasi Pencatat Pengeluaran,Proposal ini merancang aplikasi pencatat pengeluaran dengan pengelompokan otomatis. Metode yang direncanakan adalah clustering dan aturan fuzzy untuk status anggaran.,Proposal

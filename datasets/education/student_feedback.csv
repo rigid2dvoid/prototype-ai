@@ -1,0 +1,25 @@
+feedback_id,text,category,sentiment
+F01,Materi yang disampaikan dosen sangat jelas dan mudah dipahami.,Pengajaran,positif
+F02,Jadwal kuliah sering berubah mendadak sehingga sulit mengatur waktu.,Akademik,negatif
+F03,Ruang kelas bersih dan AC berfungsi dengan baik.,Fasilitas,positif
+F04,Tugas yang diberikan terlalu banyak dalam waktu singkat.,Akademik,negatif
+F05,Dosen menjelaskan dengan contoh nyata yang membantu pemahaman.,Pengajaran,positif
+F06,Sinyal wifi di gedung baru sering terputus.,Fasilitas,negatif
+F07,Materi perkuliahan sudah sesuai dengan silabus.,Pengajaran,netral
+F08,Perpustakaan memiliki koleksi buku yang lengkap.,Fasilitas,positif
+F09,Sistem informasi akademik lambat saat pengisian KRS.,Akademik,negatif
+F10,Saya berharap ada kelas tambahan untuk mata kuliah sulit.,Akademik,netral
+F11,Metode diskusi di kelas membuat mahasiswa lebih aktif.,Pengajaran,positif
+F12,Toilet di lantai tiga kurang terawat.,Fasilitas,negatif
+F13,Beban tugas sudah cukup seimbang dengan jadwal.,Akademik,netral
+F14,Dosen sering datang terlambat tanpa penjelasan.,Pengajaran,negatif
+F15,Laboratorium komputer memiliki perangkat yang memadai.,Fasilitas,positif
+F16,Penilaian kurang transparan dan tidak ada rubrik.,Akademik,negatif
+F17,Penjelasan dosen terlalu cepat sehingga sulit diikuti.,Pengajaran,negatif
+F18,Kantin kampus menyediakan makanan dengan harga terjangkau.,Fasilitas,positif
+F19,Materi kuliah tersedia dalam bentuk modul yang rapi.,Pengajaran,positif
+F20,Saya belum memahami cara menggunakan portal akademik.,Akademik,netral
+F21,Kursi di ruang kuliah nyaman untuk belajar.,Fasilitas,positif
+F22,Jadwal ujian bertabrakan dengan mata kuliah lain.,Akademik,negatif
+F23,Dosen memberikan umpan balik yang membangun.,Pengajaran,positif
+F24,Kualitas jaringan internet perlu ditingkatkan lagi.,Fasilitas,netral

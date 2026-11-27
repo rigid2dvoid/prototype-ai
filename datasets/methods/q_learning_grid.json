@@ -1,0 +1,12 @@
+{
+  "rows": 5,
+  "cols": 5,
+  "start": [4, 0],
+  "goal": [0, 4],
+  "obstacles": [[1, 1], [1, 2], [2, 2], [3, 2], [3, 3]],
+  "traps": [[1, 3]],
+  "step_reward": -0.04,
+  "goal_reward": 1.0,
+  "trap_reward": -1.0,
+  "max_steps": 60
+}
