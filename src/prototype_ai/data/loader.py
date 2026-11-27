@@ -85,7 +85,7 @@ def labels(rows: list[dict[str, Any]], name: str) -> list[str]:
 
 
 def relative_to_root(path: Path) -> str:
-    """Path relatif terhadap folder datasets, untuk ditampilkan di CLI."""
+    """Path relatif terhadap folder datasets, untuk ditampilkan di TUI."""
     try:
         return str(path.relative_to(dataset_root()))
     except ValueError:

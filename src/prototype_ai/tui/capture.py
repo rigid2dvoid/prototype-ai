@@ -1,8 +1,8 @@
-"""Lapisan tampilan CLI.
+"""Lapisan tampilan untuk capture output demo.
 
-Seluruh interaksi dengan pengguna dilewatkan melalui kelas ``Display``. Dengan
-demikian logika navigasi dan demonstrasi dapat diuji memakai input tiruan tanpa
-memanggil terminal sungguhan.
+Demo menggunakan kelas ``Display`` untuk menghasilkan output teks dan tabel.
+Di TUI, input diarahkan ke jawaban form dan output ditangkap sebagai kumpulan
+renderable Rich agar dapat ditampilkan berwarna di panel hasil.
 """
 
 from __future__ import annotations
@@ -13,21 +13,16 @@ import textwrap
 from collections.abc import Callable, Iterable, Sequence
 from typing import Any
 
-try:  # Rich bersifat opsional agar aplikasi tetap berjalan di lingkungan minimal.
-    from rich import box as rich_box
-    from rich.console import Console
-    from rich.table import Table
-
-    _RICH_AVAILABLE = True
-except Exception:  # pragma: no cover - hanya terjadi bila rich tidak terpasang
-    _RICH_AVAILABLE = False
-
+from rich import box
+from rich.console import Console, Group
+from rich.table import Table
+from rich.text import Text
 
 WIDTH = 78
 
 
 class Display:
-    """Tampilan terminal dengan fallback teks polos."""
+    """Penghasil output demo dengan fallback teks polos."""
 
     def __init__(
         self,
@@ -39,26 +34,15 @@ class Display:
         self.input_func = input_func if input_func is not None else input
         self.output = output if output is not None else sys.stdout
         self.width = width or min(shutil.get_terminal_size((WIDTH, 24)).columns, WIDTH)
-        if use_rich is None:
-            use_rich = _RICH_AVAILABLE and bool(
-                getattr(self.output, "isatty", lambda: False)()
-            )
-        self.use_rich = bool(use_rich and _RICH_AVAILABLE)
-        self.console = (
-            Console(file=self.output, markup=False, highlight=False, width=self.width)
-            if self.use_rich
-            else None
-        )
+        self.use_rich = False
+        self.console = None
 
     # ------------------------------------------------------------------ output
     def _print(self, text: str = "") -> None:
         print(text, file=self.output)
 
     def _styled(self, text: str, style: str) -> None:
-        if self.console:
-            self.console.print(text, style=style)
-        else:
-            self._print(text)
+        self._print(text)
 
     def title(self, text: str, subtitle: str | None = None) -> None:
         self._print("=" * self.width)
@@ -72,7 +56,6 @@ class Display:
         self._styled(f"-- {text} " + "-" * max(0, self.width - len(text) - 4), "bold")
 
     def text(self, text: str = "") -> None:
-        """Tampilkan teks; baris panjang dibungkus agar nyaman dibaca."""
         if not text:
             self._print("")
             return
@@ -135,15 +118,6 @@ class Display:
     ) -> None:
         if not headers:
             return
-        if self.console:
-            table = Table(title=title, box=rich_box.SIMPLE_HEAD, show_lines=False)
-            for header in headers:
-                table.add_column(str(header), overflow="fold")
-            for row in rows:
-                table.add_row(*[str(cell) for cell in row])
-            self.console.print(table)
-            return
-
         if title:
             self._print(title)
         str_rows = [[str(cell) for cell in row] for row in rows]
@@ -267,24 +241,72 @@ class Display:
                 return value
             self.warning(f"Pilihan {value} tidak tersedia. Pilih salah satu nomor menu.")
 
-    def menu_groups(
-        self,
-        groups: Sequence[tuple[str, Sequence[tuple[int, str]]]],
-        prompt: str = "Pilih menu",
-    ) -> int:
-        """Menu dengan judul kelompok, misalnya kategori proyek atau dataset."""
-        valid = []
-        for title, options in groups:
-            self.section(title)
-            for number, label in options:
-                valid.append(number)
-                self._print(f"  [{number}] {label}")
-        self.blank()
-        while True:
-            value = self.ask_int(prompt)
-            if value in valid:
-                return value
-            self.warning(f"Pilihan {value} tidak tersedia. Pilih salah satu nomor menu.")
-
     def pause(self, message: str = "Tekan Enter untuk melanjutkan") -> None:
         self.input_func(f"\n{message}... ")
+
+
+class RichCaptureDisplay(Display):
+    """Display yang mencatat output sebagai renderable Rich berwarna."""
+
+    def __init__(self, answers: list[str], width: int = 100) -> None:
+        super().__init__(input_func=self._next_input, width=width)
+        self.answers = list(answers)
+        self.blocks: list[Any] = []
+        self.plain_stream: list[str] = []
+        self._console = Console(
+            file=self,
+            width=width,
+            force_terminal=False,
+            color_system=None,
+        )
+
+    def _next_input(self, prompt: str) -> str:
+        if not self.answers:
+            raise EOFError(f"Form demo tidak menyediakan jawaban untuk: {prompt}")
+        return self.answers.pop(0)
+
+    def write(self, text: str) -> int:
+        self.plain_stream.append(text)
+        return len(text)
+
+    def flush(self) -> None:
+        return None
+
+    @property
+    def output_text(self) -> str:
+        return "".join(self.plain_stream)
+
+    @property
+    def renderable(self) -> Group:
+        return Group(*self.blocks)
+
+    def _print(self, text: str = "") -> None:
+        self.blocks.append(Text(text))
+        self.plain_stream.append(text + "\n")
+
+    def _styled(self, text: str, style: str) -> None:
+        self.blocks.append(Text(text, style=style))
+        self.plain_stream.append(text + "\n")
+
+    def table(
+        self,
+        headers: Sequence[str],
+        rows: Sequence[Sequence[Any]],
+        title: str | None = None,
+    ) -> None:
+        if not headers:
+            return
+        table = Table(
+            title=title,
+            box=box.SIMPLE_HEAD,
+            expand=False,
+            header_style="bold cyan",
+            title_style="bold",
+        )
+        for header in headers:
+            table.add_column(str(header), overflow="fold")
+        for row in rows:
+            table.add_row(*[str(cell) for cell in row])
+        self.blocks.append(table)
+        self._console.print(table)
+        self.plain_stream.append("\n")

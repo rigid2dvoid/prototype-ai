@@ -1,4 +1,4 @@
-"""Akses katalog proyek untuk CLI dan pengujian."""
+"""Akses katalog proyek untuk TUI dan pengujian."""
 
 from __future__ import annotations
 

@@ -1,6 +1,6 @@
 """Registry dataset: deskripsi, kolom, dan proyek/metode yang memakainya.
 
-Registry ini menjadi sumber tunggal untuk Dataset Explorer di CLI, dokumentasi,
+Registry ini menjadi sumber tunggal untuk Dataset Explorer di TUI, dokumentasi,
 dan pengujian kelengkapan data.
 """
 

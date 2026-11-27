@@ -19,7 +19,7 @@ export PROTOTYPE_AI_DATASETS=/path/ke/prototype-ai/datasets
 prototype-ai
 ```
 
-Di dalam aplikasi, buka menu **Dataset Explorer** untuk melihat daftar dataset,
+Di dalam aplikasi TUI, buka layar **Datasets** untuk melihat daftar dataset,
 contoh baris, deskripsi kolom, dan lokasi filenya.
 
 ## Struktur folder
@@ -60,7 +60,7 @@ datasets/
 
 ## Cara menelusuri
 
-- **Dari CLI:** menu utama → `Dataset Explorer` → pilih dataset. Aplikasi
+- **Dari TUI:** sidebar → `Datasets` → pilih dataset. Aplikasi
   menampilkan path, kategori, deskripsi, kolom, dan beberapa baris pertama.
 - **Dari kode:** `prototype_ai.data.registry.DATASETS` memuat metadata setiap
   dataset; `prototype_ai.data.loader.load_csv()` membacanya.

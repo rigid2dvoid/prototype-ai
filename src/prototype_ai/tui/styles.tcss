@@ -1,0 +1,256 @@
+Screen {
+    background: $surface;
+}
+
+Header {
+    background: $primary;
+    color: $text;
+}
+
+Footer {
+    background: $panel;
+}
+
+#app-body {
+    height: 1fr;
+}
+
+#sidebar {
+    width: 26;
+    height: 1fr;
+    background: $panel;
+    border-right: solid $primary;
+    padding: 1;
+}
+
+#brand {
+    color: $accent;
+    text-style: bold;
+    text-align: center;
+    height: 1;
+}
+
+#brand-sub {
+    color: $text-muted;
+    text-align: center;
+    height: 2;
+}
+
+#nav-list {
+    height: 1fr;
+    margin: 1 0;
+    background: transparent;
+}
+
+#nav-list > ListItem {
+    padding: 0 1;
+}
+
+#sidebar-help {
+    color: $text-muted;
+    border-top: solid $primary;
+    padding-top: 1;
+    height: auto;
+}
+
+#content {
+    width: 1fr;
+    height: 1fr;
+}
+
+#home-content {
+    padding: 2 3;
+}
+
+#projects-layout,
+#methods-layout,
+#datasets-layout {
+    height: 1fr;
+}
+
+#project-list-pane,
+#method-list-pane,
+#dataset-list-pane {
+    width: 38;
+    height: 1fr;
+    border-right: solid $primary;
+    padding: 1;
+}
+
+#project-detail-pane,
+#method-detail-pane,
+#dataset-detail-pane {
+    width: 1fr;
+    height: 1fr;
+    padding: 1;
+}
+
+.pane-title {
+    color: $accent;
+    text-style: bold;
+    margin-bottom: 1;
+}
+
+ListView {
+    background: transparent;
+}
+
+.category-item {
+    height: 1;
+    color: $text-muted;
+    text-style: bold;
+}
+
+.category-label {
+    color: $text-muted;
+    text-style: bold;
+}
+
+.item-sub {
+    color: $text-muted;
+    text-style: italic;
+}
+
+.project-name,
+.method-name,
+.dataset-name {
+    text-style: bold;
+}
+
+#project-title,
+#method-title,
+#dataset-title {
+    color: $accent;
+    text-style: bold;
+    height: auto;
+    padding-bottom: 1;
+}
+
+#project-tabs,
+#method-tabs {
+    height: 1fr;
+}
+
+TabPane {
+    height: 1fr;
+    padding: 1;
+}
+
+VerticalScroll {
+    scrollbar-size-vertical: 1;
+}
+
+.section-title {
+    color: $accent;
+    text-style: bold;
+    margin-top: 1;
+}
+
+.demo-tab {
+    height: auto;
+    padding: 1;
+}
+
+.demo-tab Button {
+    margin-top: 1;
+}
+
+#method-demo-buttons {
+    height: auto;
+}
+
+#method-demo-buttons Button {
+    margin-bottom: 1;
+}
+
+.footnote {
+    color: $text-muted;
+    padding: 0 1;
+    height: 2;
+}
+
+#help-body {
+    padding: 2;
+}
+
+#help-content {
+    padding: 1;
+}
+
+#demo-layout {
+    height: 1fr;
+}
+
+#demo-form-pane {
+    width: 42;
+    height: 1fr;
+    border-right: solid $primary;
+    padding: 1 2;
+}
+
+#demo-title {
+    color: $accent;
+    text-style: bold;
+    height: auto;
+}
+
+.demo-description {
+    color: $text-muted;
+    margin-bottom: 1;
+    height: auto;
+}
+
+.form-field {
+    height: auto;
+    margin-bottom: 1;
+}
+
+.field-label {
+    text-style: bold;
+    height: 1;
+}
+
+.field-help {
+    color: $text-muted;
+    height: auto;
+}
+
+#demo-output-pane {
+    width: 1fr;
+    height: 1fr;
+    padding: 1;
+}
+
+#demo-output-scroll {
+    height: 1fr;
+    border: solid $primary;
+    padding: 1;
+    background: $surface;
+}
+
+#demo-output {
+    height: auto;
+}
+
+.demo-error {
+    color: $error;
+    text-style: bold;
+    height: auto;
+    margin-top: 1;
+}
+
+.demo-status {
+    color: $text-muted;
+    height: 1;
+    margin-top: 1;
+}
+
+#demo-actions {
+    height: auto;
+    padding: 1;
+    background: $panel;
+}
+
+#demo-actions Button {
+    margin-right: 1;
+}
